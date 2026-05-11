@@ -1,0 +1,3003 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BP手术刀 - 商业计划书AI诊断专家</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F59E0B',
+                        secondary: '#FBBF24',
+                        cta: '#8B5CF6',
+                        ctaHover: '#7C3AED',
+                        dark: '#0F172A',
+                        darkLight: '#1E293B',
+                        darkLighter: '#334155',
+                    },
+                    fontFamily: {
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Gradient backgrounds */
+        .gradient-gold { background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); }
+        .gradient-cta { background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%); }
+        .gradient-dark { background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%); }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-slide-up { animation: slideUp 0.6s ease-out forwards; }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Radar chart styles */
+        .radar-chart {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Progress bar animation */
+        .progress-animate {
+            animation: progressFill 1.5s ease-out forwards;
+        }
+        
+        /* Page navigation */
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1E293B; }
+        ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 4px; }
+        
+        /* Help Modal Styles */
+        .help-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .help-modal.active {
+            display: flex;
+        }
+        .help-content {
+            background: #1E293B;
+            border-radius: 24px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+        .help-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .help-tabs {
+            display: flex;
+            gap: 8px;
+        }
+        .help-tab {
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: #9CA3AF;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .help-tab:hover {
+            background: #334155;
+            color: white;
+        }
+        .help-tab.active {
+            background: #F59E0B;
+            color: #0F172A;
+            font-weight: 600;
+        }
+        .help-body {
+            padding: 24px;
+            max-height: calc(90vh - 100px);
+            overflow-y: auto;
+        }
+        .help-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 24px;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            background: #0F172A;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            cursor: pointer;
+            font-weight: 500;
+            color: white;
+        }
+        .faq-question:hover {
+            background: #1E293B;
+        }
+        .faq-arrow {
+            transition: transform 0.2s;
+        }
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 16px 16px;
+            color: #9CA3AF;
+            line-height: 1.6;
+        }
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        .help-content-text h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #F59E0B;
+            margin: 20px 0 10px;
+        }
+        .help-content-text h4:first-child {
+            margin-top: 0;
+        }
+        .help-content-text p {
+            color: #9CA3AF;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .contact-card {
+            background: #0F172A;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+        .contact-card h4 {
+            font-size: 14px;
+            color: #9CA3AF;
+            margin-bottom: 8px;
+        }
+        
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .payment-modal.active {
+            display: flex;
+        }
+        .payment-content {
+            background: #1E293B;
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+        .payment-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .payment-body {
+            padding: 24px;
+        }
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #0F172A;
+            border: 2px solid #334155;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .payment-method:hover {
+            border-color: #F59E0B;
+        }
+        .payment-method.selected {
+            border-color: #F59E0B;
+            background: rgba(245, 158, 11, 0.1);
+        }
+        .payment-method-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .payment-qr-container {
+            text-align: center;
+            padding: 24px;
+            background: white;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+        .payment-qr {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .payment-qr img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .payment-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #F59E0B;
+            margin-bottom: 8px;
+        }
+        .payment-tip {
+            font-size: 14px;
+            color: #666;
+        }
+        .payment-instructions {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .payment-instructions h4 {
+            font-size: 14px;
+            color: #F59E0B;
+            margin-bottom: 8px;
+        }
+        .payment-instructions p {
+            font-size: 13px;
+            color: #9CA3AF;
+            line-height: 1.6;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+        .admin-panel.active {
+            display: block;
+        }
+        .admin-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1E293B;
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .admin-section {
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #334155;
+        }
+        .admin-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .admin-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #F59E0B;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-form-group {
+            margin-bottom: 20px;
+        }
+        .admin-label {
+            display: block;
+            font-size: 14px;
+            color: #9CA3AF;
+            margin-bottom: 8px;
+        }
+        .admin-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+        }
+        .admin-input:focus {
+            outline: none;
+            border-color: #F59E0B;
+        }
+        .admin-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .admin-qr-upload {
+            border: 2px dashed #334155;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+        .admin-qr-upload:hover {
+            border-color: #F59E0B;
+            background: rgba(245, 158, 11, 0.05);
+        }
+        .admin-qr-preview {
+            max-width: 200px;
+            margin: 16px auto 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .admin-qr-preview img {
+            width: 100%;
+            height: auto;
+        }
+        .admin-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .admin-btn-primary {
+            background: #F59E0B;
+            color: #0F172A;
+        }
+        .admin-btn-primary:hover {
+            background: #FBBF24;
+        }
+        .admin-btn-secondary {
+            background: #334155;
+            color: white;
+        }
+        .admin-btn-secondary:hover {
+            background: #475569;
+        }
+        .admin-btn-share {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            padding: 14px 24px;
+            font-size: 15px;
+        }
+        .admin-btn-share:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+        .share-link-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .share-link-box input {
+            flex: 1;
+            font-size: 12px;
+        }
+        .admin-btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .admin-btn-row .ml-2 {
+            margin-left: 8px;
+        }
+        .admin-btn-row .mt-4 {
+            margin-top: 16px;
+        }
+        .admin-save-notice {
+            background: #22C55E20;
+            border: 1px solid #22C55E50;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .admin-save-notice.show {
+            display: block;
+        }
+        .admin-save-notice p {
+            color: #22C55E;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-4 left-4 right-4 z-50 bg-darkLight/80 backdrop-blur-lg rounded-2xl border border-darkLighter px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <div class="w-10 h-10 gradient-gold rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-dark" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.035 3.977a4.5 4.5 0 0 1 1.21 5.92l-1.412.352a5.5 5.5 0 0 0-2.122-1.707l-1.414 1.414a5.5 5.5 0 0 0 1.707 2.122l.353-1.414a4.5 4.5 0 0 1 5.92-1.21l1.414-1.414a4.5 4.5 0 0 1 0 6.364l-1.414 1.414a5.5 5.5 0 0 0-1.707 2.122l.353-1.414a4.5 4.5 0 0 1 1.21-5.92l1.414-1.414a4.5 4.5 0 0 1 6.364 0l1.414-1.414a4.5 4.5 0 0 1 0-6.364l-1.414-1.414a5.5 5.5 0 0 0-2.122-1.707l.353 1.414a4.5 4.5 0 0 1-5.92-1.21l-1.414 1.414a4.5 4.5 0 0 1-6.364 0l-1.414 1.414a4.5 4.5 0 0 1-1.21 5.92l-1.414-1.414a4.5 4.5 0 0 1 0-6.364l1.414-1.414a4.5 4.5 0 0 1 6.364 0z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold">BP<span class="text-primary">手术刀</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <button onclick="showPage('home')" class="text-gray-400 hover:text-white transition-colors cursor-pointer">首页</button>
+                <button onclick="showPage('services')" class="text-gray-400 hover:text-white transition-colors cursor-pointer">服务</button>
+                <button onclick="showPage('upload')" class="text-gray-400 hover:text-white transition-colors cursor-pointer">立即诊断</button>
+                <button onclick="showPage('sample')" class="text-gray-400 hover:text-white transition-colors cursor-pointer">样本报告</button>
+            </div>
+            <button onclick="showPage('upload')" class="gradient-cta px-5 py-2.5 rounded-xl font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+                立即诊断
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="page-home" class="page active">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center pt-20 px-4 relative overflow-hidden">
+            <!-- Background effects -->
+            <div class="absolute inset-0 opacity-30">
+                <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cta/20 rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="max-w-6xl mx-auto text-center relative z-10">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 bg-darkLighter/50 border border-primary/30 px-4 py-2 rounded-full mb-8 animate-slide-up">
+                    <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                    <span class="text-sm text-gray-300">已帮助 2,847 家企业优化BP | 平均融资成功率提升 47%</span>
+                </div>
+                
+                <!-- Main headline -->
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 animate-slide-up" style="animation-delay: 0.1s">
+                    你的BP<br/>
+                    <span class="text-transparent bg-clip-text gradient-gold">投资人想看吗？</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 animate-slide-up" style="animation-delay: 0.2s">
+                    AI驱动的商业计划书诊断系统<br/>
+                    5分钟内生成专业诊断报告，找出投资人最关注的致命问题
+                </p>
+                
+                <!-- CTA buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-slide-up" style="animation-delay: 0.3s">
+                    <button onclick="showPage('upload')" class="gradient-cta px-8 py-4 rounded-2xl text-lg font-bold hover:opacity-90 transition-all cursor-pointer animate-pulse-glow">
+                        立即上传BP诊断
+                    </button>
+                    <button onclick="showPage('sample')" class="bg-darkLighter border border-darkLighter px-8 py-4 rounded-2xl text-lg font-semibold hover:bg-darkLighter/80 transition-colors cursor-pointer">
+                        查看样本报告
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 animate-slide-up" style="animation-delay: 0.4s">
+                    <div class="bg-darkLight/50 border border-darkLighter rounded-2xl p-6">
+                        <div class="text-4xl font-bold text-primary mb-2">2,847+</div>
+                        <div class="text-gray-400">已诊断BP</div>
+                    </div>
+                    <div class="bg-darkLight/50 border border-darkLighter rounded-2xl p-6">
+                        <div class="text-4xl font-bold text-primary mb-2">47%</div>
+                        <div class="text-gray-400">融资成功率提升</div>
+                    </div>
+                    <div class="bg-darkLight/50 border border-darkLighter rounded-2xl p-6">
+                        <div class="text-4xl font-bold text-primary mb-2">5分钟</div>
+                        <div class="text-gray-400">生成诊断报告</div>
+                    </div>
+                    <div class="bg-darkLight/50 border border-darkLighter rounded-2xl p-6">
+                        <div class="text-4xl font-bold text-primary mb-2">98%</div>
+                        <div class="text-gray-400">用户满意度</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">为什么你的BP总是被投资人拒绝？</h2>
+                    <p class="text-gray-400 text-lg">90%的BP存在以下致命问题</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-darkLight/50 border border-red-500/30 rounded-2xl p-8 card-hover">
+                        <div class="w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-red-400">财务预测自相矛盾</h3>
+                        <p class="text-gray-400">直线增长模型、毛利虚高、成本项遗漏...投资人一问就露馅</p>
+                    </div>
+                    
+                    <div class="bg-darkLight/50 border border-orange-500/30 rounded-2xl p-8 card-hover">
+                        <div class="w-14 h-14 bg-orange-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-orange-400">数据可信度不足</h3>
+                        <p class="text-gray-400">缺乏验证周期的增长曲线、模糊的获客策略、拍脑袋的ARPU假设</p>
+                    </div>
+                    
+                    <div class="bg-darkLight/50 border border-yellow-500/30 rounded-2xl p-8 card-hover">
+                        <div class="w-14 h-14 bg-yellow-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-yellow-400">竞争壁垒不清晰</h3>
+                        <p class="text-gray-400">未回答"护城河在哪里"，无法让投资人相信你能守住市场</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section class="py-20 px-4 bg-darkLight/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">BP手术刀 = 投资人的视角帮你诊断</h2>
+                    <p class="text-gray-400 text-lg">用投资人的眼光看你的BP，发现你自己看不到的问题</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-dark/50 border border-darkLighter rounded-2xl p-8">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-dark" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">AI智能分析</h3>
+                                <p class="text-gray-400">基于10,000+份成功BP训练的投资视角AI，自动识别致命问题</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                财务逻辑自洽性检测
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                增长模型合理性评估
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                竞争壁垒强度分析
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-dark/50 border border-darkLighter rounded-2xl p-8">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 gradient-cta rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">专业诊断报告</h3>
+                                <p class="text-gray-400">生成投资人级别的专业报告，包含雷达图、问题清单、修改建议</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                5维度雷达图评分
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                致命问题P0/P1/P2分级
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                具体修改操作指引
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Preview Section -->
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">选择适合你的服务</h2>
+                    <p class="text-gray-400 text-lg">从快速诊断到深度精修，总有一款适合你</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-6">
+                    <!-- Basic -->
+                    <div class="bg-darkLight/50 border border-darkLighter rounded-2xl p-6 card-hover">
+                        <div class="text-gray-400 font-semibold mb-2">BP诊断</div>
+                        <div class="text-3xl font-bold mb-1">¥800</div>
+                        <div class="text-gray-500 text-sm mb-6">快速体检</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                5维度雷达图评分
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                致命问题清单
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                语音总结(5分钟)
+                            </li>
+                            <li class="flex items-center gap-2 text-gray-600">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                                财务模型精修
+                            </li>
+                        </ul>
+                        <button onclick="showPage('upload')" class="w-full bg-darkLighter border border-darkLighter px-4 py-3 rounded-xl font-semibold hover:bg-darkLighter/80 transition-colors cursor-pointer">
+                            立即诊断
+                        </button>
+                    </div>
+                    
+                    <!-- Pro -->
+                    <div class="bg-darkLight/50 border border-primary/50 rounded-2xl p-6 card-hover relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-dark text-xs font-bold px-3 py-1 rounded-full">
+                            热门
+                        </div>
+                        <div class="text-primary font-semibold mb-2">BP精修</div>
+                        <div class="text-3xl font-bold mb-1">¥3,000</div>
+                        <div class="text-gray-500 text-sm mb-6">完整优化</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                诊断报告完整版
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                财务模型重做
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                投资人问答模板
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                无限次修改
+                            </li>
+                        </ul>
+                        <button onclick="showPage('upload')" class="w-full gradient-gold text-dark px-4 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity cursor-pointer">
+                            选择精修
+                        </button>
+                    </div>
+                    
+                    <!-- Premium -->
+                    <div class="bg-darkLight/50 border border-cta/50 rounded-2xl p-6 card-hover">
+                        <div class="text-cta font-semibold mb-2">BP+财务模型</div>
+                        <div class="text-3xl font-bold mb-1">¥6,000</div>
+                        <div class="text-gray-500 text-sm mb-6">深度定制</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                精修服务全部
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                三张报表模型
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                DCF估值模型
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                1对1语音辅导
+                            </li>
+                        </ul>
+                        <button onclick="showPage('upload')" class="w-full gradient-cta text-white px-4 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity cursor-pointer">
+                            选择深度定制
+                        </button>
+                    </div>
+                    
+                    <!-- Emergency -->
+                    <div class="bg-gradient-to-b from-red-900/30 to-darkLight/50 border border-red-500/30 rounded-2xl p-6 card-hover">
+                        <div class="text-red-400 font-semibold mb-2">急诊辅导</div>
+                        <div class="text-3xl font-bold mb-1">¥1,500<span class="text-base font-normal">/次</span></div>
+                        <div class="text-gray-500 text-sm mb-6">紧急优化</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                60分钟深度会诊
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                现场修改BP
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                当天出稿
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                优先排期
+                            </li>
+                        </ul>
+                        <button class="w-full bg-red-500/20 border border-red-500/50 text-red-400 px-4 py-3 rounded-xl font-semibold hover:bg-red-500/30 transition-colors cursor-pointer">
+                            紧急联系
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 px-4 bg-darkLight/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">他们用后融到了钱</h2>
+                    <p class="text-gray-400 text-lg">真实用户反馈</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-dark/50 border border-darkLighter rounded-2xl p-8">
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-300 mb-6">"诊断报告太犀利了，直接指出了我们财务模型里的三个致命问题。修复后两周就谈定了天使轮。"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">陈</div>
+                            <div>
+                                <div class="font-semibold">陈总</div>
+                                <div class="text-sm text-gray-500">某AI SaaS创始人 | 已获800万融资</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark/50 border border-darkLighter rounded-2xl p-8">
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-300 mb-6">"本来觉得BP已经很完美了，诊断后才发现竞争壁垒描述完全是自嗨。精修后明显专业多了。"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-cta/20 rounded-full flex items-center justify-center text-cta font-bold">王</div>
+                            <div>
+                                <div class="font-semibold">王总</div>
+                                <div class="text-sm text-gray-500">某消费品牌创始人 | Pre-A进行中</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark/50 border border-darkLighter rounded-2xl p-8">
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-300 mb-6">"雷达图评分太直观了，投资人看了说'你们是真的认真在准备'。5分钟语音总结也很有用。"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center text-green-400 font-bold">张</div>
+                            <div>
+                                <div class="font-semibold">张总</div>
+                                <div class="text-sm text-gray-500">某硬科技创始人 | A轮已关闭</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-4">别让你的BP成为融资失败的罪魁祸首</h2>
+                <p class="text-gray-400 text-lg mb-10">用800元换一个融资机会，比浪费2个月被投资人拒绝要划算得多</p>
+                <button onclick="showPage('upload')" class="gradient-cta px-10 py-5 rounded-2xl text-xl font-bold hover:opacity-90 transition-all cursor-pointer animate-pulse-glow">
+                    立即上传BP · 5分钟知道问题所在
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SERVICES PAGE ==================== -->
+    <div id="page-services" class="page">
+        <section class="min-h-screen pt-28 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">服务方案</h1>
+                    <p class="text-gray-400 text-lg">从快速诊断到深度精修，找到最适合你的服务</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                    <!-- Service 1 -->
+                    <div class="bg-darkLight/50 border border-darkLighter rounded-2xl p-6">
+                        <div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">BP诊断</h3>
+                        <div class="text-3xl font-bold text-primary mb-1">¥800</div>
+                        <div class="text-gray-500 text-sm mb-6">适合初步自检</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                5维度雷达图评分
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                致命问题清单
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                修改建议报告
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                5分钟语音总结
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                雷达图源文件
+                            </li>
+                        </ul>
+                        <button onclick="showPage('upload')" class="w-full bg-primary/20 text-primary border border-primary/30 px-4 py-3 rounded-xl font-semibold hover:bg-primary/30 transition-colors cursor-pointer">
+                            立即购买
+                        </button>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="bg-darkLight/50 border border-primary/50 rounded-2xl p-6 relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-dark text-xs font-bold px-3 py-1 rounded-full">
+                            热门推荐
+                        </div>
+                        <div class="w-14 h-14 gradient-gold rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">BP精修</h3>
+                        <div class="text-3xl font-bold text-primary mb-1">¥3,000</div>
+                        <div class="text-gray-500 text-sm mb-6">完整优化</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                诊断报告完整版
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                BP全文精修重写
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                财务预测模型重做
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                投资人问答模板
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                无限次修改直到满意
+                            </li>
+                        </ul>
+                        <button onclick="showPage('upload')" class="w-full gradient-gold text-dark px-4 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity cursor-pointer">
+                            立即购买
+                        </button>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="bg-darkLight/50 border border-cta/50 rounded-2xl p-6">
+                        <div class="w-14 h-14 gradient-cta rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">BP+财务模型</h3>
+                        <div class="text-3xl font-bold text-cta mb-1">¥6,000</div>
+                        <div class="text-gray-500 text-sm mb-6">深度定制</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                精修服务全部内容
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                三张财务报表模型
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                DCF估值模型
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                1对1语音辅导1小时
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cta flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                优先级排期
+                            </li>
+                        </ul>
+                        <button onclick="showPage('upload')" class="w-full gradient-cta text-white px-4 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity cursor-pointer">
+                            立即购买
+                        </button>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="bg-gradient-to-b from-red-900/30 to-darkLight/50 border border-red-500/30 rounded-2xl p-6">
+                        <div class="w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">急诊辅导</h3>
+                        <div class="text-3xl font-bold text-red-400 mb-1">¥1,500<span class="text-base font-normal">/次</span></div>
+                        <div class="text-gray-500 text-sm mb-6">紧急优化</div>
+                        <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                60分钟深度会诊
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                现场修改BP
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                当天出稿
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                优先排期
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                微信直连
+                            </li>
+                        </ul>
+                        <button class="w-full bg-red-500/20 border border-red-500/50 text-red-400 px-4 py-3 rounded-xl font-semibold hover:bg-red-500/30 transition-colors cursor-pointer">
+                            紧急联系
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Comparison Table -->
+                <div class="bg-darkLight/30 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-center">服务对比</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-darkLighter">
+                                    <th class="py-4 px-4 text-gray-400">服务内容</th>
+                                    <th class="py-4 px-4 text-center text-primary">诊断 ¥800</th>
+                                    <th class="py-4 px-4 text-center text-primary">精修 ¥3,000</th>
+                                    <th class="py-4 px-4 text-center text-cta">深度 ¥6,000</th>
+                                    <th class="py-4 px-4 text-center text-red-400">急诊 ¥1,500</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-300">
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4">5维度雷达图</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                </tr>
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4">致命问题清单</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                </tr>
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4">BP精修重写</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-gray-600 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-primary mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                                </tr>
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4">财务模型</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-gray-600 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center">重做</td>
+                                    <td class="py-4 px-4 text-center text-cta font-semibold">完整建模</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-gray-600 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">1对1辅导</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-gray-600 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-gray-600 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+                                    <td class="py-4 px-4 text-center text-cta font-semibold">1小时</td>
+                                    <td class="py-4 px-4 text-center"><svg class="w-5 h-5 text-gray-600 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== UPLOAD PAGE ==================== -->
+    <div id="page-upload" class="page">
+        <section class="min-h-screen pt-28 px-4 pb-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold mb-4">上传BP · 开始诊断</h1>
+                    <p class="text-gray-400 text-lg">支持 PDF、Word、PPT 格式，大小不超过 20MB</p>
+                </div>
+                
+                <!-- Upload Area -->
+                <div class="bg-darkLight/50 border-2 border-dashed border-darkLighter rounded-3xl p-12 text-center mb-8 hover:border-primary/50 transition-colors cursor-pointer" id="uploadArea">
+                    <input type="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx,.ppt,.pptx" />
+                    <div class="w-20 h-20 gradient-gold rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">点击或拖拽文件到此处</h3>
+                    <p class="text-gray-400 mb-4">支持 PDF、Word、PPT</p>
+                    <p class="text-sm text-gray-500">文件大小不超过 20MB</p>
+                </div>
+                
+                <!-- File Preview -->
+                <div id="filePreview" class="hidden bg-darkLight/50 border border-darkLighter rounded-2xl p-6 mb-8">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div id="fileName" class="font-semibold">智绘科技商业计划书.pdf</div>
+                                <div id="fileSize" class="text-sm text-gray-400">2.4 MB</div>
+                            </div>
+                        </div>
+                        <button onclick="removeFile()" class="text-gray-400 hover:text-red-400 transition-colors cursor-pointer">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Selection -->
+                <div class="bg-darkLight/30 rounded-2xl p-8 mb-8">
+                    <h3 class="text-xl font-bold mb-6">选择服务方案</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <label class="flex items-start gap-4 bg-darkLight/50 border border-primary rounded-2xl p-5 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+                            <input type="radio" name="service" value="800" class="mt-1 accent-primary" checked>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold">BP诊断</span>
+                                    <span class="text-primary font-bold">¥800</span>
+                                </div>
+                                <p class="text-sm text-gray-400">5维度雷达图 + 致命问题清单 + 语音总结</p>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-4 bg-darkLight/50 border border-darkLighter rounded-2xl p-5 cursor-pointer hover:border-cta transition-colors has-[:checked]:border-cta has-[:checked]:bg-cta/10">
+                            <input type="radio" name="service" value="3000" class="mt-1 accent-cta">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold">BP精修</span>
+                                    <span class="text-cta font-bold">¥3,000</span>
+                                </div>
+                                <p class="text-sm text-gray-400">完整诊断 + BP重写 + 财务模型 + 无限修改</p>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-4 bg-darkLight/50 border border-darkLighter rounded-2xl p-5 cursor-pointer hover:border-cta transition-colors has-[:checked]:border-cta has-[:checked]:bg-cta/10">
+                            <input type="radio" name="service" value="6000" class="mt-1 accent-cta">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold">BP+财务模型</span>
+                                    <span class="text-cta font-bold">¥6,000</span>
+                                </div>
+                                <p class="text-sm text-gray-400">精修全部 + 三张报表 + DCF估值 + 1对1辅导</p>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-4 bg-darkLight/50 border border-red-500/30 rounded-2xl p-5 cursor-pointer hover:border-red-500 transition-colors has-[:checked]:border-red-500 has-[:checked]:bg-red-500/10">
+                            <input type="radio" name="service" value="1500" class="mt-1 accent-red-500">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold">急诊辅导</span>
+                                    <span class="text-red-400 font-bold">¥1,500/次</span>
+                                </div>
+                                <p class="text-sm text-gray-400">60分钟深度会诊 + 当天出稿 + 微信直连</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="bg-darkLight/30 rounded-2xl p-8 mb-8">
+                    <h3 class="text-xl font-bold mb-6">联系方式</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">您的姓名 *</label>
+                            <input type="text" placeholder="张三" class="w-full bg-darkLight border border-darkLighter rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">手机号码 *</label>
+                            <input type="tel" placeholder="138-0000-0000" class="w-full bg-darkLight border border-darkLighter rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm text-gray-400 mb-2">微信号（选填）</label>
+                            <input type="text" placeholder="用于接收诊断报告和后续服务" class="w-full bg-darkLight border border-darkLighter rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit -->
+                <button id="submitBtn" onclick="submitDiagnosis()" class="w-full gradient-cta px-8 py-5 rounded-2xl text-xl font-bold hover:opacity-90 transition-opacity cursor-pointer">
+                    提交诊断
+                </button>
+                
+                <p class="text-center text-gray-500 text-sm mt-4">
+                    点击提交即表示同意《服务协议》和《隐私政策》
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SAMPLE REPORT PAGE ==================== -->
+    <div id="page-sample" class="page">
+        <section class="min-h-screen pt-28 px-4 pb-20">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold mb-4">样本诊断报告</h1>
+                    <p class="text-gray-400 text-lg">基于虚构项目"智绘科技"生成的真实诊断报告</p>
+                </div>
+                
+                <!-- Report Card -->
+                <div class="bg-darkLight/50 border border-darkLighter rounded-3xl p-8 mb-8">
+                    <div class="flex items-center justify-between mb-8 pb-6 border-b border-darkLighter">
+                        <div>
+                            <div class="text-sm text-gray-400 mb-1">报告编号</div>
+                            <div class="text-lg font-bold">SURG-2025-001</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400 mb-1">诊断日期</div>
+                            <div class="text-lg font-bold">2025年X月X日</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400 mb-1">项目名称</div>
+                            <div class="text-lg font-bold text-primary">智绘科技</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Core Conclusion -->
+                    <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 mb-8">
+                        <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            核心结论
+                        </h3>
+                        <p class="text-gray-300">
+                            "项目方向不错，但财务预测和商业逻辑之间有几处<strong class="text-red-400">明显自相矛盾</strong>。我会怀疑团队对业务节奏和成本结构的理解是否足够深。在目前阶段，我不会约面谈，除非这些断裂点被修复。"
+                        </p>
+                    </div>
+                    
+                    <!-- Fatal Problems -->
+                    <h3 class="text-xl font-bold mb-6">三大致命问题（按严重程度排序）</h3>
+                    <div class="space-y-6 mb-8">
+                        <div class="bg-dark/50 border border-red-500/30 rounded-2xl p-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center flex-shrink-0 text-white font-bold">P0</div>
+                                <div>
+                                    <h4 class="font-bold text-red-400 mb-2">收入预测与用户增长逻辑脱节</h4>
+                                    <p class="text-gray-400">你假设DAU从第1个月1000人线性增长到第12个月5万人，同时ARPU从0元线性提升至200元。但早期SaaS产品的付费转化通常需要3-6个月验证期，且ARPU上升依赖功能迭代——这两条曲线不可能同步线性增长。这会让投资人觉得你在"拍数字"。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark/50 border border-orange-500/30 rounded-2xl p-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center flex-shrink-0 text-white font-bold">P0</div>
+                                <div>
+                                    <h4 class="font-bold text-orange-400 mb-2">成本项遗漏关键科目</h4>
+                                    <p class="text-gray-400">你只列出了服务器和人员工资，但完全忽略了获客成本（CAC）、支付渠道手续费、第三方API调用费。你的毛利预测因此被高估约40%。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark/50 border border-yellow-500/30 rounded-2xl p-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-yellow-500 rounded-xl flex items-center justify-center flex-shrink-0 text-dark font-bold">P1</div>
+                                <div>
+                                    <h4 class="font-bold text-yellow-400 mb-2">现金流预测与融资用途矛盾</h4>
+                                    <p class="text-gray-400">你说融资款主要用于研发（60%），但现金流表显示第6个月后每月净流出只有20万，而研发团队扩招后实际月流出应达50万以上。数据不自洽会直接触发投资人的风控警报。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Q&A Table -->
+                    <h3 class="text-xl font-bold mb-6">投资人最可能会追问的三个问题</h3>
+                    <div class="overflow-x-auto mb-8">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-darkLighter">
+                                    <th class="py-4 px-4 text-gray-400">问题</th>
+                                    <th class="py-4 px-4 text-gray-400">BP中的回答</th>
+                                    <th class="py-4 px-4 text-gray-400">投资人内心OS</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-300">
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4">你的CAC是多少？回本周期多长？</td>
+                                    <td class="py-4 px-4 text-red-400">未提及</td>
+                                    <td class="py-4 px-4 text-gray-400">"连成本结构都没算清楚，怎么定价和预算？"</td>
+                                </tr>
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4">为什么初期用户增长不靠付费投放，却能达到月增30%？</td>
+                                    <td class="py-4 px-4 text-yellow-400">只写了"社群裂变"</td>
+                                    <td class="py-4 px-4 text-gray-400">"具体裂变机制？历史数据？太虚了。"</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">如果竞品（如Canva AI）免费提供类似功能，你怎么应对？</td>
+                                    <td class="py-4 px-4 text-red-400">未提及</td>
+                                    <td class="py-4 px-4 text-gray-400">"你根本没有壁垒分析。"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Modification Suggestions -->
+                    <h3 class="text-xl font-bold mb-6">修改建议（按优先级）</h3>
+                    <div class="overflow-x-auto mb-8">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-darkLighter">
+                                    <th class="py-4 px-4 text-gray-400">优先级</th>
+                                    <th class="py-4 px-4 text-gray-400">问题位置</th>
+                                    <th class="py-4 px-4 text-gray-400">修改动作</th>
+                                    <th class="py-4 px-4 text-gray-400">具体操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-300">
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4"><span class="bg-red-500 text-white text-xs px-2 py-1 rounded">P0</span></td>
+                                    <td class="py-4 px-4">财务预测页</td>
+                                    <td class="py-4 px-4 text-red-400">放弃直线增长</td>
+                                    <td class="py-4 px-4 text-gray-400">改用S型曲线，ARPU按基础版月费49元推导</td>
+                                </tr>
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4"><span class="bg-red-500 text-white text-xs px-2 py-1 rounded">P0</span></td>
+                                    <td class="py-4 px-4">成本结构</td>
+                                    <td class="py-4 px-4 text-red-400">增加获客成本</td>
+                                    <td class="py-4 px-4 text-gray-400">按每个付费用户200元估算，增加API调用费</td>
+                                </tr>
+                                <tr class="border-b border-darkLighter/50">
+                                    <td class="py-4 px-4"><span class="bg-orange-500 text-white text-xs px-2 py-1 rounded">P1</span></td>
+                                    <td class="py-4 px-4">融资用途</td>
+                                    <td class="py-4 px-4 text-orange-400">明确列出分配</td>
+                                    <td class="py-4 px-4 text-gray-400">研发60%、市场20%、预备金20%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4"><span class="bg-yellow-500 text-dark text-xs px-2 py-1 rounded">P2</span></td>
+                                    <td class="py-4 px-4">竞争分析页</td>
+                                    <td class="py-4 px-4 text-yellow-400">添加对比表格</td>
+                                    <td class="py-4 px-4 text-gray-400">你 vs Canva AI vs 创客贴对比</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Radar Chart -->
+                    <h3 class="text-xl font-bold mb-6">雷达图评分对比</h3>
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-dark/50 rounded-2xl p-6">
+                            <div class="text-center mb-4">
+                                <span class="text-primary font-bold">你的BP</span>
+                            </div>
+                            <!-- Simple Radar Chart Visualization -->
+                            <div class="relative w-64 h-64 mx-auto">
+                                <svg viewBox="0 0 200 200" class="w-full h-full">
+                                    <!-- Background pentagon -->
+                                    <polygon points="100,20 180,70 155,170 45,170 20,70" fill="none" stroke="#334155" stroke-width="1"/>
+                                    <polygon points="100,40 160,75 140,150 60,150 40,75" fill="none" stroke="#334155" stroke-width="1"/>
+                                    <polygon points="100,60 140,80 125,130 75,130 60,80" fill="none" stroke="#334155" stroke-width="1"/>
+                                    <polygon points="100,80 120,85 110,110 90,110 80,85" fill="none" stroke="#334155" stroke-width="1"/>
+                                    
+                                    <!-- Data polygon (your BP - low scores) -->
+                                    <polygon points="100,85 120,90 115,120 70,125 75,90" fill="#EF4444" fill-opacity="0.3" stroke="#EF4444" stroke-width="2"/>
+                                    
+                                    <!-- Axis labels -->
+                                    <text x="100" y="12" text-anchor="middle" fill="#9CA3AF" font-size="8">逻辑自洽</text>
+                                    <text x="190" y="72" text-anchor="start" fill="#9CA3AF" font-size="8">数据可信</text>
+                                    <text x="165" y="178" text-anchor="middle" fill="#9CA3AF" font-size="8">竞争壁垒</text>
+                                    <text x="35" y="178" text-anchor="middle" fill="#9CA3AF" font-size="8">融资效率</text>
+                                    <text x="10" y="72" text-anchor="end" fill="#9CA3AF" font-size="8">财务内行</text>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-red-400">3.2</div>
+                                        <div class="text-xs text-gray-400">综合评分</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-dark/50 rounded-2xl p-6">
+                            <div class="text-center mb-4">
+                                <span class="text-green-400 font-bold">成功基准</span>
+                            </div>
+                            <div class="relative w-64 h-64 mx-auto">
+                                <svg viewBox="0 0 200 200" class="w-full h-full">
+                                    <!-- Background pentagon -->
+                                    <polygon points="100,20 180,70 155,170 45,170 20,70" fill="none" stroke="#334155" stroke-width="1"/>
+                                    <polygon points="100,40 160,75 140,150 60,150 40,75" fill="none" stroke="#334155" stroke-width="1"/>
+                                    <polygon points="100,60 140,80 125,130 75,130 60,80" fill="none" stroke="#334155" stroke-width="1"/>
+                                    <polygon points="100,80 120,85 110,110 90,110 80,85" fill="none" stroke="#334155" stroke-width="1"/>
+                                    
+                                    <!-- Data polygon (success benchmark - high scores) -->
+                                    <polygon points="100,30 130,75 120,145 60,140 35,80" fill="#22C55E" fill-opacity="0.3" stroke="#22C55E" stroke-width="2"/>
+                                    
+                                    <!-- Axis labels -->
+                                    <text x="100" y="12" text-anchor="middle" fill="#9CA3AF" font-size="8">逻辑自洽</text>
+                                    <text x="190" y="72" text-anchor="start" fill="#9CA3AF" font-size="8">数据可信</text>
+                                    <text x="165" y="178" text-anchor="middle" fill="#9CA3AF" font-size="8">竞争壁垒</text>
+                                    <text x="35" y="178" text-anchor="middle" fill="#9CA3AF" font-size="8">融资效率</text>
+                                    <text x="10" y="72" text-anchor="end" fill="#9CA3AF" font-size="8">财务内行</text>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-green-400">8.2</div>
+                                        <div class="text-xs text-gray-400">综合评分</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Key Actions -->
+                    <div class="bg-gradient-to-r from-primary/20 to-cta/20 border border-primary/30 rounded-2xl p-6 mb-8">
+                        <h3 class="text-lg font-bold mb-4">如果你只做三件事，就能从"自嗨型"变成"投资人想见你"</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 gradient-gold rounded-lg flex items-center justify-center flex-shrink-0 text-dark font-bold">1</div>
+                                <div>
+                                    <div class="font-semibold mb-1">改增长模型</div>
+                                    <p class="text-sm text-gray-400">把"线性的梦想"换成"有验证周期的S型曲线"</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 gradient-gold rounded-lg flex items-center justify-center flex-shrink-0 text-dark font-bold">2</div>
+                                <div>
+                                    <div class="font-semibold mb-1">补全成本项</div>
+                                    <p class="text-sm text-gray-400">CAC和API成本必须出现，代表你懂业务细节</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 gradient-gold rounded-lg flex items-center justify-center flex-shrink-0 text-dark font-bold">3</div>
+                                <div>
+                                    <div class="font-semibold mb-1">统一三张表</div>
+                                    <p class="text-sm text-gray-400">利润表→现金流表→融资用途，数据钩稽一致</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA -->
+                    <div class="text-center">
+                        <p class="text-gray-400 mb-4">想要获得专属的诊断报告吗？</p>
+                        <button onclick="showPage('upload')" class="gradient-cta px-8 py-4 rounded-2xl text-lg font-bold hover:opacity-90 transition-opacity cursor-pointer">
+                            立即上传我的BP
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-darkLight/50 border-t border-darkLighter py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 gradient-gold rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-dark" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.035 3.977a4.5 4.5 0 0 1 1.21 5.92l-1.412.352a5.5 5.5 0 0 0-2.122-1.707l-1.414 1.414a5.5 5.5 0 0 0 1.707 2.122l.353-1.414a4.5 4.5 0 0 1 5.92-1.21l1.414-1.414a4.5 4.5 0 0 1 0 6.364l-1.414 1.414a5.5 5.5 0 0 0-1.707 2.122l.353-1.414a4.5 4.5 0 0 1 1.21-5.92l1.414-1.414a4.5 4.5 0 0 1 6.364 0l1.414-1.414a4.5 4.5 0 0 1 0-6.364l-1.414-1.414a5.5 5.5 0 0 0-2.122-1.707l.353 1.414a4.5 4.5 0 0 1-5.92-1.21l-1.414 1.414a4.5 4.5 0 0 1-6.364 0l-1.414 1.414a4.5 4.5 0 0 1-1.21 5.92l-1.414-1.414a4.5 4.5 0 0 1 0-6.364l1.414-1.414a4.5 4.5 0 0 1 6.364 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold">BP<span class="text-primary">手术刀</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm">用投资人的眼光看你的BP<br/>发现你自己看不到的问题</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">服务</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-primary transition-colors cursor-pointer">BP诊断 ¥800</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors cursor-pointer">BP精修 ¥3,000</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors cursor-pointer">BP+财务模型 ¥6,000</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors cursor-pointer">急诊辅导 ¥1,500</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">帮助</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" onclick="showHelpPage('faq'); return false;" class="hover:text-primary transition-colors cursor-pointer">常见问题</a></li>
+                        <li><a href="#" onclick="showHelpPage('terms'); return false;" class="hover:text-primary transition-colors cursor-pointer">服务协议</a></li>
+                        <li><a href="#" onclick="showHelpPage('privacy'); return false;" class="hover:text-primary transition-colors cursor-pointer">隐私政策</a></li>
+                        <li><a href="#" onclick="showHelpPage('contact'); return false;" class="hover:text-primary transition-colors cursor-pointer">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">联系方式</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>微信：AF_007</li>
+                        <li>邮箱：af_007@126.com</li>
+                        <li>地址：上海市浦东新区</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm pt-8 border-t border-darkLighter">
+                &copy; 2025 BP手术刀. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== HELP CENTER MODAL ==================== -->
+    <div id="helpModal" class="help-modal">
+        <div class="help-content">
+            <div class="help-header">
+                <div class="help-tabs">
+                    <button class="help-tab active" onclick="switchHelpTab('faq', this)">常见问题</button>
+                    <button class="help-tab" onclick="switchHelpTab('terms', this)">服务协议</button>
+                    <button class="help-tab" onclick="switchHelpTab('privacy', this)">隐私政策</button>
+                    <button class="help-tab" onclick="switchHelpTab('contact', this)">联系我们</button>
+                </div>
+                <button onclick="closeHelpModal()" class="text-gray-400 hover:text-white cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="help-body">
+                <!-- FAQ Section -->
+                <div id="help-faq" class="help-section">
+                    <h3 class="help-title">常见问题</h3>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>Q: BP诊断需要多长时间？</span>
+                                <svg class="faq-arrow w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="faq-answer">A: 我们承诺在收到您的BP后24小时内完成诊断并出具报告。对于急诊辅导服务，当天内即可完成。</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>Q: 如何确保我的BP信息安全？</span>
+                                <svg class="faq-arrow w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="faq-answer">A: 我们严格遵守隐私政策，您的BP仅用于诊断分析，绝不会泄露给第三方。诊断完成后，所有文件将在7天内自动删除。</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>Q: 诊断报告包含哪些内容？</span>
+                                <svg class="faq-arrow w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="faq-answer">A: 诊断报告包含5维度雷达图评分、P0/P1/P2致命问题清单、具体修改建议、以及5分钟语音总结。</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>Q: 支付后可以退款吗？</span>
+                                <svg class="faq-arrow w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="faq-answer">A: 在诊断报告出具前，如您需要退款，请联系客服办理。报告出具后，因服务已交付，原则上不予退款，但可协商特殊情况。</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>Q: BP精修可以修改多少次？</span>
+                                <svg class="faq-arrow w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="faq-answer">A: BP精修服务包含无限次修改，直到您满意为止。财务模型定制服务同样提供直到交付满意成果的服务。</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>Q: 诊断报告会发送给投资人吗？</span>
+                                <svg class="faq-arrow w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="faq-answer">A: 不会。诊断报告仅发送给购买服务的客户本人，我们不会与任何第三方分享您的商业计划书内容。</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Terms Section -->
+                <div id="help-terms" class="help-section" style="display: none;">
+                    <h3 class="help-title">服务协议</h3>
+                    <div class="help-content-text">
+                        <h4>一、服务说明</h4>
+                        <p>BP手术刀提供商业计划书AI诊断服务，通过人工智能技术分析用户提交的BP文件，并生成专业的诊断报告。</p>
+                        
+                        <h4>二、服务范围</h4>
+                        <p>1. BP诊断（¥800）：提供5维度雷达图评分、致命问题清单及修改建议<br>
+                        2. BP精修（¥3,000）：在诊断基础上提供全文精修重写，无限次修改<br>
+                        3. BP+财务模型（¥6,000）：包含精修服务及三张财务报表模型、DCF估值模型<br>
+                        4. 急诊辅导（¥1,500/次）：60分钟深度会诊，现场修改BP，当天出稿</p>
+                        
+                        <h4>三、支付条款</h4>
+                        <p>1. 服务费用需在诊断前全额支付<br>
+                        2. 支持微信支付、支付宝扫码支付<br>
+                        3. 发票可在支付完成后联系客服开具</p>
+                        
+                        <h4>四、保密义务</h4>
+                        <p>我们承诺对用户提交的BP内容严格保密，不向任何第三方披露。诊断报告仅发送给订购服务的用户本人。</p>
+                        
+                        <h4>五、知识产权</h4>
+                        <p>用户提交的BP知识产权归用户所有，我们仅获得用于提供服务的临时使用权。</p>
+                        
+                        <h4>六、退款政策</h4>
+                        <p>1. 如诊断报告尚未出具，用户可申请全额退款<br>
+                        2. 报告出具后，因服务已实际交付，原则上不予退款<br>
+                        3. 如因我方原因导致服务质量问题，可协商部分或全额退款</p>
+                        
+                        <h4>七、免责声明</h4>
+                        <p>诊断报告仅供参考，不构成投资建议。最终融资结果受多种因素影响，我们不对融资成败作任何承诺。</p>
+                        
+                        <h4>八、争议解决</h4>
+                        <p>本协议适用中华人民共和国法律。如发生争议，双方应友好协商解决；协商不成的，提交上海市有管辖权的人民法院诉讼解决。</p>
+                    </div>
+                </div>
+                
+                <!-- Privacy Section -->
+                <div id="help-privacy" class="help-section" style="display: none;">
+                    <h3 class="help-title">隐私政策</h3>
+                    <div class="help-content-text">
+                        <h4>一、信息收集</h4>
+                        <p>我们收集您主动提交的信息，包括：商业计划书文件、联系方式（姓名、手机号、邮箱）。这些信息仅用于提供服务。</p>
+                        
+                        <h4>二、信息使用</h4>
+                        <p>1. 您的BP文件仅用于AI诊断分析<br>
+                        2. 联系方式用于诊断完成后与您沟通<br>
+                        3. 我们不会将您的信息用于广告推送</p>
+                        
+                        <h4>三、信息保护</h4>
+                        <p>1. 采用行业标准的安全技术保护您的数据<br>
+                        2. 访问权限严格限制，仅核心技术人员可接触<br>
+                        3. 诊断完成后7天内自动删除您的BP文件</p>
+                        
+                        <h4>四、信息共享</h4>
+                        <p>除以下情况外，我们不会与任何第三方分享您的信息：<br>
+                        1. 获得您的明确授权<br>
+                        2. 法律法规要求的强制披露</p>
+                        
+                        <h4>五、Cookie使用</h4>
+                        <p>我们的网站使用Cookie优化用户体验，包括登录状态保持、偏好设置等。您可在浏览器中禁用Cookie，但这可能影响部分功能。</p>
+                        
+                        <h4>六、未成年人保护</h4>
+                        <p>我们的服务主要面向成年人。不满18周岁的未成年人使用服务需获得监护人同意。</p>
+                        
+                        <h4>七、政策更新</h4>
+                        <p>我们可能不时更新本隐私政策。更新后将在网站公告。如您继续使用服务，视为同意更新后的政策。</p>
+                        
+                        <h4>八、联系我们</h4>
+                        <p>如您对本隐私政策有任何疑问，请联系：<br>微信：AF_007<br>邮箱：af_007@126.com</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Section -->
+                <div id="help-contact" class="help-section" style="display: none;">
+                    <h3 class="help-title">联系我们</h3>
+                    <div class="contact-content">
+                        <div class="contact-card">
+                            <div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-4">
+                                <svg class="w-7 h-7 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348z"/>
+                                </svg>
+                            </div>
+                            <h4>微信客服</h4>
+                            <p class="text-2xl font-bold text-white">AF_007</p>
+                            <p class="text-gray-400 text-sm mt-2">添加好友请备注"BP诊断"</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-4">
+                                <svg class="w-7 h-7 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </div>
+                            <h4>邮箱地址</h4>
+                            <p class="text-xl font-bold text-white">af_007@126.com</p>
+                            <p class="text-gray-400 text-sm mt-2">工作日24小时内回复</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-4">
+                                <svg class="w-7 h-7 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                            </div>
+                            <h4>工作时间</h4>
+                            <p class="text-lg font-bold text-white">周一至周五</p>
+                            <p class="text-gray-400">9:00 - 18:00</p>
+                        </div>
+                        
+                        <div class="bg-darkLight rounded-2xl p-6 mt-6">
+                            <h4 class="font-bold mb-4">温馨提示</h4>
+                            <ul class="space-y-2 text-gray-400 text-sm">
+                                <li>• 紧急问题建议直接添加微信好友沟通</li>
+                                <li>• 邮箱咨询请注明您的手机号以便回复</li>
+                                <li>• 非工作时间可在微信留言，次日回复</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAYMENT MODAL ==================== -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3 class="text-lg font-bold">选择支付方式</h3>
+                <button onclick="closePaymentModal()" class="text-gray-400 hover:text-white cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="payment-body">
+                <!-- Order Summary -->
+                <div class="bg-dark rounded-xl p-4 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-400">服务项目</span>
+                        <span id="paymentServiceName" class="font-semibold">BP诊断</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400">支付金额</span>
+                        <span id="paymentAmount" class="text-2xl font-bold text-primary">¥800</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="mb-6">
+                    <h4 class="text-sm text-gray-400 mb-3">支付方式</h4>
+                    
+                    <div class="payment-method selected" onclick="selectPaymentMethod('wechat')" id="wechatMethod">
+                        <div class="payment-method-icon" style="background: #07C160;">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89a5.718 5.718 0 0 0-.407-.032zm-1.834 2.994c.536 0 .97.44.97.983a.976.976 0 0 1-.97.983.976.976 0 0 1-.97-.983c0-.542.434-.983.97-.983zm4.857 0c.536 0 .97.44.97.983a.976.976 0 0 1-.97.983.976.976 0 0 1-.97-.983c0-.542.434-.983.97-.983z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">微信支付</div>
+                            <div class="text-sm text-gray-400">使用微信扫码支付</div>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center" id="wechatCheck">
+                            <div class="w-3 h-3 rounded-full bg-primary"></div>
+                        </div>
+                    </div>
+
+                    <div class="payment-method" onclick="selectPaymentMethod('alipay')" id="alipayMethod">
+                        <div class="payment-method-icon" style="background: #1677FF;">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M21.926 9.52h-3.852l-1.035 4.822c-.173.806-.902 1.328-1.703 1.222-.432-.056-.788-.322-.932-.722a1.104 1.104 0 0 1-.087-.442c.022-.29.14-.563.337-.781a.968.968 0 0 1 .765-.322h5.244c.87 0 1.57-.707 1.57-1.577 0-.868-.7-1.577-1.57-1.577h-.737v-.623zm-1.93.787h.737c.27 0 .489.22.489.49s-.22.49-.489.49h-.737v-.98zm-2.97-1.92a.62.62 0 1 0 0 1.24.62.62 0 0 0 0-1.24zm-1.228 1.233h-.004a.621.621 0 0 0-.617.631.621.621 0 0 0 .617.63.62.62 0 0 0 .617-.63.62.62 0 0 0-.613-.63zm-4.195 2.26H9.77l-1.15 5.36c-.06.286-.306.49-.59.49H6.47c-.284 0-.53-.204-.59-.49l-.8-5.36H3.238c-.285 0-.53.204-.59.49l-1.42 6.61c-.06.286.062.573.306.754.243.18.563.21.836.08l2.17-1.01c.152-.072.32-.068.468.012l2.32 1.14c.29.14.636.117.895-.065.26-.18.37-.505.285-.81L7.7 12.94h.936c.152 0 .3-.072.395-.198l1.06-1.42c.107-.144.27-.232.447-.246h.002c.177.014.34.102.447.246l1.06 1.42c.094.126.243.198.395.198zM4.5 7.2c-.966 0-1.75.79-1.75 1.763s.784 1.764 1.75 1.764 1.75-.79 1.75-1.764S5.466 7.2 4.5 7.2zm0 2.65c-.486 0-.88-.4-.88-.887s.394-.887.88-.887c.485 0 .88.4.88.887s-.395.887-.88.887zm5.49-2.65c-.966 0-1.75.79-1.75 1.763s.784 1.764 1.75 1.764c.966 0 1.75-.79 1.75-1.764s-.784-1.764-1.75-1.764zm0 2.65c-.486 0-.88-.4-.88-.887s.394-.887.88-.887c.485 0 .88.4.88.887s-.395.887-.88.887z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">支付宝</div>
+                            <div class="text-sm text-gray-400">使用支付宝扫码支付</div>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center" id="alipayCheck">
+                            <div class="w-3 h-3 rounded-full bg-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code Display -->
+                <div id="wechatQR" class="payment-qr-container">
+                    <div class="payment-amount" id="qrAmount">¥800</div>
+                    <div class="text-sm text-gray-500 mb-4">微信支付</div>
+                    <div class="payment-qr" id="wechatQRArea">
+                        <img src="wechat-qr.png" alt="微信支付二维码" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none; width: 100%; height: 100%; background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%); flex-direction: column; align-items: center; justify-content: center;">
+                            <svg class="w-16 h-16 text-green-500 mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348z"/>
+                            </svg>
+                            <span class="text-green-600 text-sm font-medium">请上传微信收款码</span>
+                        </div>
+                    </div>
+                    <p class="payment-tip">请使用微信扫描二维码完成支付</p>
+                </div>
+
+                <div id="alipayQR" class="payment-qr-container" style="display: none;">
+                    <div class="payment-amount" id="qrAmountAli">¥800</div>
+                    <div class="text-sm text-gray-500 mb-4">支付宝支付</div>
+                    <div class="payment-qr" id="alipayQRArea">
+                        <img src="alipay-qr.png" alt="支付宝收款码" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none; width: 100%; height: 100%; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); flex-direction: column; align-items: center; justify-content: center;">
+                            <svg class="w-16 h-16 text-blue-500 mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M21.926 9.52h-3.852l-1.035 4.822c-.173.806-.902 1.328-1.703 1.222-.432-.056-.788-.322-.932-.722a1.104 1.104 0 0 1-.087-.442c.022-.29.14-.563.337-.781a.968.968 0 0 1 .765-.322h5.244c.87 0 1.57-.707 1.57-1.577 0-.868-.7-1.577-1.57-1.577h-.737v-.623z"/>
+                            </svg>
+                            <span class="text-blue-600 text-sm font-medium">请上传支付宝收款码</span>
+                        </div>
+                    </div>
+                    <p class="payment-tip">请使用支付宝扫描二维码完成支付</p>
+                </div>
+
+                <!-- Payment Instructions -->
+                <div class="payment-instructions">
+                    <h4>💡 支付提示</h4>
+                    <p>
+                        1. 支付完成后，请保留支付凭证截图<br>
+                        2. 我们将在24小时内完成BP诊断并联系您<br>
+                        3. 如有问题，请联系微信：AF_007
+                    </p>
+                </div>
+
+                <!-- Confirm Button -->
+                <button onclick="confirmPayment()" class="w-full gradient-gold text-dark py-4 rounded-2xl font-bold text-lg mt-6 hover:opacity-90 transition-opacity cursor-pointer">
+                    我已支付完成
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL ==================== -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-content">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold text-white">支付设置管理</h2>
+                <button onclick="closeAdminPanel()" class="text-gray-400 hover:text-white cursor-pointer">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="saveNotice" class="admin-save-notice">
+                <p>✅ 设置已保存成功！刷新页面后生效。</p>
+            </div>
+
+            <!-- Contact Info Section -->
+            <div class="admin-section">
+                <div class="admin-title">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    联系方式设置
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="admin-form-group">
+                        <label class="admin-label">微信号</label>
+                        <input type="text" id="adminWechat" class="admin-input" value="AF_007" placeholder="请输入微信号">
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-label">邮箱地址</label>
+                        <input type="email" id="adminEmail" class="admin-input" value="af_007@126.com" placeholder="请输入邮箱">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wechat QR Section -->
+            <div class="admin-section">
+                <div class="admin-title">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348z"/>
+                    </svg>
+                    微信收款二维码
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">上传微信收款二维码图片</label>
+                    <div class="admin-qr-upload" onclick="document.getElementById('wechatQRInput').click()">
+                        <input type="file" id="wechatQRInput" accept="image/*" style="display: none;" onchange="previewWechatQR(this)">
+                        <svg class="w-12 h-12 text-gray-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <p class="text-gray-400">点击上传图片</p>
+                        <p class="text-gray-500 text-sm mt-1">支持 JPG、PNG 格式</p>
+                    </div>
+                    <div class="admin-qr-preview" id="wechatPreview" style="display: none;">
+                        <img id="wechatPreviewImg" src="" alt="微信收款码预览">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alipay QR Section -->
+            <div class="admin-section">
+                <div class="admin-title">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21.926 9.52h-3.852l-1.035 4.822c-.173.806-.902 1.328-1.703 1.222-.432-.056-.788-.322-.932-.722a1.104 1.104 0 0 1-.087-.442c.022-.29.14-.563.337-.781a.968.968 0 0 1 .765-.322h5.244c.87 0 1.57-.707 1.57-1.577 0-.868-.7-1.577-1.57-1.577h-.737v-.623z"/>
+                    </svg>
+                    支付宝收款二维码
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">上传支付宝收款二维码图片</label>
+                    <div class="admin-qr-upload" onclick="document.getElementById('alipayQRInput').click()">
+                        <input type="file" id="alipayQRInput" accept="image/*" style="display: none;" onchange="previewAlipayQR(this)">
+                        <svg class="w-12 h-12 text-gray-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <p class="text-gray-400">点击上传图片</p>
+                        <p class="text-gray-500 text-sm mt-1">支持 JPG、PNG 格式</p>
+                    </div>
+                    <div class="admin-qr-preview" id="alipayPreview" style="display: none;">
+                        <img id="alipayPreviewImg" src="" alt="支付宝收款码预览">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Config Section -->
+            <div class="admin-section">
+                <div class="admin-title">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    通知配置（Server酱推送）
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">Server酱 SCKEY</label>
+                    <input type="text" id="adminServerChanKey" class="admin-input" placeholder="请输入Server酱SCKEY（从 sct.ftqq.com 获取）">
+                    <p class="admin-hint">获取方式：访问 sct.ftqq.com → GitHub登录 → 微信扫码 → 复制SCKEY</p>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">📎 文件服务器地址</label>
+                    <input type="text" id="adminServerUrl" class="admin-input" placeholder="http://localhost:3000">
+                    <p class="admin-hint">用于接收BP文件附件。本地开发填 localhost:3000<br>外网访问请用 ngrok 映射地址（如 https://xxxx.ngrok.io）</p>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">通知开关</label>
+                    <div class="flex items-center gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="notifyUpload" checked class="w-4 h-4">
+                            <span class="text-gray-300 text-sm">上传BP通知</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="notifyPayment" checked class="w-4 h-4">
+                            <span class="text-gray-300 text-sm">支付完成通知</span>
+                        </label>
+                    </div>
+                </div>
+                <button onclick="testServerChan()" class="admin-btn admin-btn-secondary w-full mt-3">
+                    📱 测试推送（会发送一条测试消息到你的微信）
+                </button>
+            </div>
+
+            <!-- EmailJS 邮件配置 -->
+            <div class="admin-section">
+                <div class="admin-title">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    邮件通知配置（EmailJS）
+                </div>
+                <p class="admin-hint mb-3">注册 EmailJS 免费账户（200封/月）：https://www.emailjs.com/</p>
+                <div class="admin-form-group">
+                    <label class="admin-label">EmailJS Public Key (User ID)</label>
+                    <input type="text" id="adminEmailJSPublicKey" class="admin-input" placeholder="例如：user_abc123xyz">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">EmailJS Service ID</label>
+                    <input type="text" id="adminEmailJSServiceId" class="admin-input" placeholder="例如：service_abc123">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">EmailJS Template ID</label>
+                    <input type="text" id="adminEmailJSTemplateId" class="admin-input" placeholder="例如：template_abc123">
+                </div>
+                <button onclick="testEmailJS()" class="admin-btn admin-btn-secondary w-full mt-3">
+                    📧 测试邮件发送（发送到你的邮箱）
+                </button>
+            </div>
+
+            <!-- Save Button -->
+            <div class="admin-btn-row">
+                <button onclick="saveSettings()" class="admin-btn admin-btn-primary flex-1">
+                    保存设置
+                </button>
+                <button onclick="resetSettings()" class="admin-btn admin-btn-secondary">
+                    重置
+                </button>
+            </div>
+
+            <!-- 短链接服务配置 -->
+            <div class="admin-section mt-4">
+                <div class="admin-title">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    短链接服务（可选）
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">短链接服务地址</label>
+                    <div class="share-link-box">
+                        <input type="text" id="adminShortUrl" class="admin-input" placeholder="选填，例：https://yourshort.cn/redirect">
+                        <button onclick="saveShortUrl()" class="admin-btn admin-btn-secondary ml-2">保存</button>
+                    </div>
+                    <p class="admin-hint">配置后生成的链接会更短。也可以使用免费短链接服务（如 yqm.cn 等）</p>
+                </div>
+            </div>
+
+            <!-- 分享手机端链接 -->
+            <div class="admin-btn-row mt-4">
+                <button onclick="generateMobileShareLink()" class="admin-btn admin-btn-share w-full">
+                    📱 生成手机端链接
+                </button>
+            </div>
+            
+            <!-- 复制成功提示 -->
+            <div id="copySuccessMsg" class="admin-save-notice mt-3" style="display: none;"></div>
+            
+            <div id="shareLinkContainer" class="mt-3" style="display: none;">
+                <!-- 短链接 -->
+                <div id="shortShareContainer" class="share-link-section" style="display: none;">
+                    <label class="admin-label">🔗 短链接（优先使用）：</label>
+                    <div class="share-link-box">
+                        <input type="text" id="shortShareInput" class="admin-input" readonly onclick="this.select()">
+                        <button onclick="copyShareLink(true)" class="admin-btn admin-btn-primary ml-2">复制</button>
+                    </div>
+                </div>
+                
+                <!-- 长链接 -->
+                <div class="share-link-section mt-3">
+                    <label class="admin-label" id="longLinkLabel">📋 完整链接：</label>
+                    <div class="share-link-box">
+                        <input type="text" id="shareLinkInput" class="admin-input" readonly onclick="this.select()">
+                        <button onclick="copyShareLink(false)" class="admin-btn admin-btn-secondary ml-2">复制</button>
+                    </div>
+                </div>
+                
+                <div id="linkLengthInfo" class="admin-hint mt-2"></div>
+                
+                <p class="admin-hint mt-3">💡 建议通过「文件传输助手」或「邮件」将链接发送到手机</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Access Button (Hidden, press Ctrl+Shift+A) -->
+    <button id="adminTrigger" onclick="openAdminPanel()" style="display: none;"></button>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // File Upload
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('border-primary');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('border-primary');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('border-primary');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+        
+        function handleFile(file) {
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+            filePreview.classList.remove('hidden');
+            uploadArea.classList.add('hidden');
+
+            // 文件上传后自动发送通知
+            notifyBPUpload(file);
+        }
+        
+        function removeFile() {
+            fileInput.value = '';
+            filePreview.classList.add('hidden');
+            uploadArea.classList.remove('hidden');
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+        
+        // Payment variables
+        let currentPaymentMethod = 'wechat';
+        let selectedServiceName = 'BP诊断';
+        let selectedServicePrice = 800;
+
+        // Payment Modal Functions
+        function selectPaymentMethod(method) {
+            currentPaymentMethod = method;
+            
+            // Update UI
+            document.getElementById('wechatMethod').classList.toggle('selected', method === 'wechat');
+            document.getElementById('alipayMethod').classList.toggle('selected', method === 'alipay');
+            
+            document.getElementById('wechatCheck').innerHTML = method === 'wechat' 
+                ? '<div class="w-3 h-3 rounded-full bg-primary"></div>' 
+                : '<div class="w-3 h-3 rounded-full bg-transparent"></div>';
+            document.getElementById('alipayCheck').innerHTML = method === 'alipay' 
+                ? '<div class="w-3 h-3 rounded-full bg-primary"></div>' 
+                : '<div class="w-3 h-3 rounded-full bg-transparent"></div>';
+            
+            // Show/hide QR codes
+            document.getElementById('wechatQR').style.display = method === 'wechat' ? 'block' : 'none';
+            document.getElementById('alipayQR').style.display = method === 'alipay' ? 'block' : 'none';
+        }
+
+        function openPaymentModal(serviceName, price) {
+            selectedServiceName = serviceName;
+            selectedServicePrice = price;
+            
+            document.getElementById('paymentServiceName').textContent = serviceName;
+            document.getElementById('paymentAmount').textContent = '¥' + price;
+            document.getElementById('qrAmount').textContent = '¥' + price;
+            document.getElementById('qrAmountAli').textContent = '¥' + price;
+            
+            // Load saved QR codes
+            loadSavedQRCodes();
+            
+            // Reset to wechat
+            selectPaymentMethod('wechat');
+            
+            document.getElementById('paymentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function confirmPayment() {
+            // 发送微信+邮件通知
+            const orderId = 'BP' + Date.now();
+            const name = document.querySelector('input[placeholder*="姓名"]')?.value || document.querySelectorAll('input[type="text"]')[0]?.value || '未填写';
+            const phone = document.querySelector('input[placeholder*="手机"]')?.value || document.querySelectorAll('input[type="tel"]')[0]?.value || '未填写';
+            const method = currentPaymentMethod === 'wechat' ? '微信支付' : '支付宝';
+            sendBPNotification('payment_completed', {
+                orderId: orderId,
+                name: name,
+                phone: phone,
+                serviceName: selectedServiceName || 'BP诊断',
+                price: selectedServicePrice || 800,
+                paymentMethod: method,
+                payTime: new Date().toLocaleString('zh-CN'),
+            });
+
+            alert('✅ 支付成功确认！\n\n我们将在24小时内完成BP诊断并通过微信/邮箱联系您。\n\n感谢您的信任！');
+            closePaymentModal();
+            showPage('home');
+        }
+
+        // Admin Panel Functions
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Load saved settings
+            const savedWechat = localStorage.getItem('bpWechat');
+            const savedEmail = localStorage.getItem('bpEmail');
+            const savedServerChanKey = localStorage.getItem('bpServerChanKey');
+            const savedNotifyUpload = localStorage.getItem('bpNotifyUpload');
+            const savedNotifyPayment = localStorage.getItem('bpNotifyPayment');
+            
+            if (savedWechat) document.getElementById('adminWechat').value = savedWechat;
+            if (savedEmail) document.getElementById('adminEmail').value = savedEmail;
+            if (savedServerChanKey) document.getElementById('adminServerChanKey').value = savedServerChanKey;
+            if (savedNotifyUpload !== null) document.getElementById('notifyUpload').checked = savedNotifyUpload === 'true';
+            if (savedNotifyPayment !== null) document.getElementById('notifyPayment').checked = savedNotifyPayment === 'true';
+
+            // 回填 EmailJS 邮件配置（已有配置则使用，无配置则填入默认值）
+            const savedEmailJSPublicKey = localStorage.getItem('bpEmailJSPublicKey') || 'CHE8_u89tNrxDI2oM';
+            const savedEmailJSServiceId = localStorage.getItem('bpEmailJSServiceId') || 'service_0cm2ihm';
+            const savedEmailJSTemplateId = localStorage.getItem('bpEmailJSTemplateId') || 'template_u0omvvd';
+            document.getElementById('adminEmailJSPublicKey').value = savedEmailJSPublicKey;
+            document.getElementById('adminEmailJSServiceId').value = savedEmailJSServiceId;
+            document.getElementById('adminEmailJSTemplateId').value = savedEmailJSTemplateId;
+            // 自动保存到 localStorage（首次打开时写入默认值）
+            localStorage.setItem('bpEmailJSPublicKey', savedEmailJSPublicKey);
+            localStorage.setItem('bpEmailJSServiceId', savedEmailJSServiceId);
+            localStorage.setItem('bpEmailJSTemplateId', savedEmailJSTemplateId);
+            
+            // 回填已上传的二维码预览（关键修复）
+            let savedWechatQR = localStorage.getItem('bpWechatQR');
+            let savedAlipayQR = localStorage.getItem('bpAlipayQR');
+            
+            // 尝试从 URL 参数加载（用于手机端跨设备共享）
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlWxQR = urlParams.get('wx');
+            const urlAliQR = urlParams.get('ali');
+            if (urlWxQR) savedWechatQR = decodeURIComponent(urlWxQR);
+            if (urlAliQR) savedAlipayQR = decodeURIComponent(urlAliQR);
+            
+            if (savedWechatQR) {
+                document.getElementById('wechatPreviewImg').src = savedWechatQR;
+                document.getElementById('wechatPreview').style.display = 'block';
+            }
+            if (savedAlipayQR) {
+                document.getElementById('alipayPreviewImg').src = savedAlipayQR;
+                document.getElementById('alipayPreview').style.display = 'block';
+            }
+            
+            // 如果有 URL 参数进来的二维码，自动显示提示
+            if ((urlWxQR || urlAliQR) && !localStorage.getItem('bpWechatQR')) {
+                // 显示提示：此页面通过分享链接打开，二维码已加载
+                const notice = document.createElement('div');
+                notice.style.cssText = 'background:#10B98120;border:1px solid #10B98150;border-radius:12px;padding:12px;margin-bottom:16px;color:#10B981;font-size:13px;';
+                notice.innerHTML = '📱 检测到通过分享链接打开，二维码已加载在此页面。<br>如需保存到本地，请点击「保存设置」按钮。';
+                const firstSection = document.querySelector('.admin-content .admin-section');
+                if (firstSection) firstSection.parentNode.insertBefore(notice, firstSection);
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function previewWechatQR(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('wechatPreviewImg').src = e.target.result;
+                    document.getElementById('wechatPreview').style.display = 'block';
+                    // Also update the payment modal QR
+                    document.getElementById('wechatQRArea').querySelector('img').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function previewAlipayQR(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('alipayPreviewImg').src = e.target.result;
+                    document.getElementById('alipayPreview').style.display = 'block';
+                    // Also update the payment modal QR
+                    document.getElementById('alipayQRArea').querySelector('img').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function saveSettings() {
+            const wechat = document.getElementById('adminWechat').value;
+            const email = document.getElementById('adminEmail').value;
+            const serverChanKey = document.getElementById('adminServerChanKey').value.trim();
+            
+            // Save to localStorage
+            localStorage.setItem('bpWechat', wechat);
+            localStorage.setItem('bpEmail', email);
+            localStorage.setItem('bpServerChanKey', serverChanKey);
+            
+            // Save notification settings
+            const notifyUpload = document.getElementById('notifyUpload').checked;
+            const notifyPayment = document.getElementById('notifyPayment').checked;
+            localStorage.setItem('bpNotifyUpload', notifyUpload);
+            localStorage.setItem('bpNotifyPayment', notifyPayment);
+
+            // Save server URL
+            const serverUrl = document.getElementById('adminServerUrl')?.value?.trim() || 'http://localhost:3000';
+            localStorage.setItem('bpServerUrl', serverUrl);
+
+            // Save EmailJS config
+            const emailjsPublicKey = document.getElementById('adminEmailJSPublicKey').value.trim();
+            const emailjsServiceId = document.getElementById('adminEmailJSServiceId').value.trim();
+            const emailjsTemplateId = document.getElementById('adminEmailJSTemplateId').value.trim();
+            if (emailjsPublicKey) localStorage.setItem('bpEmailJSPublicKey', emailjsPublicKey);
+            if (emailjsServiceId) localStorage.setItem('bpEmailJSServiceId', emailjsServiceId);
+            if (emailjsTemplateId) localStorage.setItem('bpEmailJSTemplateId', emailjsTemplateId);
+            
+            // Save short URL service
+            const shortUrl = document.getElementById('adminShortUrl')?.value?.trim() || '';
+            localStorage.setItem('bpShortUrl', shortUrl);
+            
+            // Save QR codes (as base64)
+            const wechatQR = document.getElementById('wechatPreviewImg').src;
+            const alipayQR = document.getElementById('alipayPreviewImg').src;
+            
+            if (wechatQR && wechatQR !== '') {
+                localStorage.setItem('bpWechatQR', wechatQR);
+            }
+            if (alipayQR && alipayQR !== '') {
+                localStorage.setItem('bpAlipayQR', alipayQR);
+            }
+            
+            // Show success notice
+            document.getElementById('saveNotice').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('saveNotice').classList.remove('show');
+            }, 3000);
+        }
+
+        // 生成手机端分享链接（带压缩）
+        async function generateMobileShareLink() {
+            const wechatQR = localStorage.getItem('bpWechatQR');
+            const alipayQR = localStorage.getItem('bpAlipayQR');
+            
+            if (!wechatQR && !alipayQR) {
+                alert('⚠️ 请先上传微信或支付宝二维码后再生成链接！');
+                return;
+            }
+            
+            // 显示加载状态
+            const btn = document.querySelector('.admin-btn-share');
+            const originalText = btn.textContent;
+            btn.textContent = '⏳ 生成中...';
+            btn.disabled = true;
+            
+            try {
+                // 构建当前页面URL
+                const baseUrl = window.location.href.split('?')[0];
+                
+                // 压缩数据（使用简单编码压缩）
+                const compressData = (str) => {
+                    try {
+                        // 方案1：移除base64 padding（=）
+                        let compressed = str.replace(/^data:image\/\w+;base64,/, '');
+                        // 移除所有=padding
+                        compressed = compressed.replace(/=+$/, '');
+                        return compressed;
+                    } catch (e) {
+                        return str;
+                    }
+                };
+                
+                const params = new URLSearchParams();
+                
+                if (wechatQR) {
+                    const compressed = await compressData(wechatQR);
+                    params.set('w', compressed);
+                }
+                if (alipayQR) {
+                    const compressed = await compressData(alipayQR);
+                    params.set('a', compressed);
+                }
+                
+                const longUrl = baseUrl + '?' + params.toString();
+                
+                // 获取短链接服务（如果有配置）
+                const shortBaseUrl = localStorage.getItem('bpShortUrl') || '';
+                
+                let finalUrl = longUrl;
+                let isCompressed = false;
+                
+                // 如果有短链接服务地址，使用它
+                if (shortBaseUrl && shortBaseUrl.startsWith('http')) {
+                    // 短链接格式：短链接服务地址?w=压缩数据
+                    finalUrl = shortBaseUrl.endsWith('/') 
+                        ? shortBaseUrl.slice(0, -1) + '?' + params.toString()
+                        : shortBaseUrl + '?' + params.toString();
+                } else {
+                    isCompressed = true;
+                }
+                
+                // 显示链接
+                const container = document.getElementById('shareLinkContainer');
+                const longInput = document.getElementById('shareLinkInput');
+                const shortInput = document.getElementById('shortShareInput');
+                const shortContainer = document.getElementById('shortShareContainer');
+                
+                longInput.value = longUrl;
+                
+                // 短链接或压缩版本
+                if (shortBaseUrl) {
+                    shortInput.value = finalUrl;
+                    shortContainer.style.display = 'flex';
+                } else {
+                    // 使用压缩后的URL作为"短链接"
+                    shortInput.value = finalUrl;
+                    shortContainer.style.display = 'flex';
+                }
+                
+                container.style.display = 'block';
+                
+                // 显示链接长度信息
+                const info = document.getElementById('linkLengthInfo');
+                if (info) {
+                    info.textContent = `📊 原始长度: ${(wechatQR || alipayQR).length} → 当前: ${finalUrl.length} 字符${isCompressed ? ' (已压缩)' : ''}`;
+                }
+                
+                // 复制到剪贴板（优先复制短链接）
+                await copyToClipboard(finalUrl);
+                showCopySuccess(finalUrl.length);
+                
+            } catch (err) {
+                alert('⚠️ 生成链接失败: ' + err.message);
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        // 保存短链接服务地址
+        function saveShortUrl() {
+            const shortUrl = document.getElementById('adminShortUrl')?.value?.trim() || '';
+            localStorage.setItem('bpShortUrl', shortUrl);
+            alert(shortUrl ? '✅ 短链接服务已保存！' : '✅ 已清除短链接服务配置。');
+        }
+        
+        // 复制分享链接
+        async function copyShareLink(isShort) {
+            const input = isShort 
+                ? document.getElementById('shortShareInput')
+                : document.getElementById('shareLinkInput');
+            
+            if (!input.value) {
+                alert('⚠️ 请先生成链接！');
+                return;
+            }
+            
+            await copyToClipboard(input.value);
+            showCopySuccess(input.value.length);
+        }
+        
+        // 复制到剪贴板
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) {
+                // 降级方案
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+        }
+        
+        // 显示复制成功
+        function showCopySuccess(length) {
+            const msg = document.getElementById('copySuccessMsg');
+            if (msg) {
+                msg.textContent = `✅ 已复制到剪贴板！(${length}字符)`;
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            }
+            // 兼容旧版 alert
+            if (length > 2000) {
+                alert('✅ 分享链接已复制到剪贴板！\n\n链接较长，建议通过「文件传输助手」发送到手机。');
+            }
+        }
+
+        function resetSettings() {
+            if (!confirm('确定要重置所有设置吗？这将清空微信号、邮箱、Server酱配置、邮件配置和已上传的二维码。')) {
+                return;
+            }
+            document.getElementById('adminWechat').value = 'AF_007';
+            document.getElementById('adminEmail').value = 'af_007@126.com';
+            document.getElementById('adminServerChanKey').value = '';
+            document.getElementById('adminEmailJSPublicKey').value = '';
+            document.getElementById('adminEmailJSServiceId').value = '';
+            document.getElementById('adminEmailJSTemplateId').value = '';
+            document.getElementById('wechatPreview').style.display = 'none';
+            document.getElementById('alipayPreview').style.display = 'none';
+            // 清空 localStorage 中的所有配置
+            localStorage.removeItem('bpWechatQR');
+            localStorage.removeItem('bpAlipayQR');
+            localStorage.removeItem('bpWechat');
+            localStorage.removeItem('bpEmail');
+            localStorage.removeItem('bpServerChanKey');
+            localStorage.removeItem('bpNotifyUpload');
+            localStorage.removeItem('bpNotifyPayment');
+            localStorage.removeItem('bpEmailJSPublicKey');
+            localStorage.removeItem('bpEmailJSServiceId');
+            localStorage.removeItem('bpEmailJSTemplateId');
+            alert('✅ 所有设置已重置！');
+        }
+
+        function testServerChan() {
+            const sckey = document.getElementById('adminServerChanKey').value.trim();
+            if (!sckey) {
+                alert('请先填写Server酱 SCKEY！\n\n获取方式：\n1. 访问 sct.ftqq.com\n2. GitHub登录 + 微信扫码\n3. 复制SCKEY');
+                return;
+            }
+
+            // 自动识别 Turbo 版（SCT开头）或旧版
+            const isTurbo = sckey.startsWith('SCT');
+            const apiUrl = isTurbo
+                ? `https://sctapi.ftqq.com/${sckey}.send`
+                : `https://sc.ftqq.com/${sckey}.send`;
+
+            const params = new URLSearchParams({
+                text: '【BP手术刀】通知测试',
+                desp: '这是一条测试消息，如果您收到说明配置成功！\n\n配置完成后，用户每次操作（上传BP、选择服务、提交订单、支付完成）都会收到通知。'
+            });
+
+            fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log('[Server酱] 响应数据:', data);
+                // 兼容旧版 (errno=0) 和 Turbo 版 (code=0)
+                const success = data.errno === 0 || data.code === 0;
+                const errMsg = data.errmsg || data.msg || '未知错误';
+                if (success) {
+                    alert('✅ 测试成功！请查看您的微信是否收到消息。');
+                } else {
+                    alert('❌ 测试失败：' + errMsg + '\n\n请检查SCKEY是否正确。');
+                }
+            })
+            .catch(err => {
+                alert('❌ 网络错误：' + err.message + '\n\n请检查SCKEY格式是否正确。');
+            });
+        }
+
+        // ==================== 配置加载（页面启动时自动读取） ====================
+        function loadSavedConfig() {
+            const sckey = localStorage.getItem('bpServerChanKey');
+            const adminWechat = localStorage.getItem('bpWechat');
+            const adminEmail = localStorage.getItem('bpEmail');
+            const serverUrl = localStorage.getItem('bpServerUrl') || 'http://localhost:3000';
+            const emailjsPublicKey = localStorage.getItem('bpEmailJSPublicKey');
+            const emailjsServiceId = localStorage.getItem('bpEmailJSServiceId');
+            const emailjsTemplateId = localStorage.getItem('bpEmailJSTemplateId');
+            const shortUrl = localStorage.getItem('bpShortUrl') || '';
+
+            // 如果 admin panel 已打开，自动填入配置
+            if (document.getElementById('adminServerChanKey')) {
+                if (sckey) document.getElementById('adminServerChanKey').value = sckey;
+                if (adminWechat) document.getElementById('adminWechat').value = adminWechat;
+                if (adminEmail) document.getElementById('adminEmail').value = adminEmail;
+                if (document.getElementById('adminServerUrl')) document.getElementById('adminServerUrl').value = serverUrl;
+                if (emailjsPublicKey) document.getElementById('adminEmailJSPublicKey').value = emailjsPublicKey;
+                if (emailjsServiceId) document.getElementById('adminEmailJSServiceId').value = emailjsServiceId;
+                if (emailjsTemplateId) document.getElementById('adminEmailJSTemplateId').value = emailjsTemplateId;
+                if (document.getElementById('adminShortUrl')) document.getElementById('adminShortUrl').value = shortUrl;
+            }
+
+            // 加载保存的二维码
+            loadSavedQRCodes();
+            console.log('[配置] 已从本地存储加载配置');
+            console.log('[配置] 服务器地址:', serverUrl);
+        }
+
+        function loadSavedQRCodes() {
+            // 从 localStorage 加载二维码
+            let wechatQR = localStorage.getItem('bpWechatQR');
+            let alipayQR = localStorage.getItem('bpAlipayQR');
+            
+            // 从 URL 参数加载二维码（用于跨设备共享）
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // 支持新旧两种参数格式
+            let urlWxQR = urlParams.get('wx') || urlParams.get('w');
+            let urlAliQR = urlParams.get('ali') || urlParams.get('a');
+            
+            // 恢复 base64 padding
+            function restoreBase64(str) {
+                if (!str) return str;
+                while (str.length % 4 !== 0) str += '=';
+                return 'data:image/png;base64,' + str;
+            }
+            
+            // 如果是新格式（w/a），需要恢复 base64 padding
+            if (urlParams.get('w') && !wechatQR) {
+                wechatQR = restoreBase64(decodeURIComponent(urlParams.get('w')));
+            } else if (urlWxQR && !wechatQR) {
+                wechatQR = decodeURIComponent(urlWxQR);
+            }
+            
+            if (urlParams.get('a') && !alipayQR) {
+                alipayQR = restoreBase64(decodeURIComponent(urlParams.get('a')));
+            } else if (urlAliQR && !alipayQR) {
+                alipayQR = decodeURIComponent(urlAliQR);
+            }
+            
+            // 更新微信二维码
+            const wechatImg = document.getElementById('wechatQRArea')?.querySelector('img');
+            if (wechatImg) {
+                if (wechatQR) {
+                    wechatImg.src = wechatQR;
+                    wechatImg.style.display = 'block';
+                    const fallback = wechatImg.nextElementSibling;
+                    if (fallback) fallback.style.display = 'none';
+                } else {
+                    wechatImg.onerror = function() {
+                        this.style.display = 'none';
+                        const fb = this.nextElementSibling;
+                        if (fb) fb.style.display = 'flex';
+                    };
+                }
+            }
+            
+            // 更新支付宝二维码
+            const alipayImg = document.getElementById('alipayQRArea')?.querySelector('img');
+            if (alipayImg) {
+                if (alipayQR) {
+                    alipayImg.src = alipayQR;
+                    alipayImg.style.display = 'block';
+                    const fallback = alipayImg.nextElementSibling;
+                    if (fallback) fallback.style.display = 'none';
+                } else {
+                    alipayImg.onerror = function() {
+                        this.style.display = 'none';
+                        const fb = this.nextElementSibling;
+                        if (fb) fb.style.display = 'flex';
+                    };
+                }
+            }
+        }
+
+        // ==================== 通知发送（微信 + 邮件）====================
+        // 微信推送（Server酱）
+        async function sendWechatNotify(title, content) {
+            const sckey = localStorage.getItem('bpServerChanKey') || '';
+            if (!sckey) {
+                console.error('[通知] Server酱未配置！SCKEY为空。请在管理面板中填写并保存SCKEY。');
+                return { success: false, reason: 'no_sckey' };
+            }
+            try {
+                const isTurbo = sckey.startsWith('SCT');
+                const apiUrl = isTurbo
+                    ? `https://sctapi.ftqq.com/${sckey}.send`
+                    : `https://sc.ftqq.com/${sckey}.send`;
+                const params = new URLSearchParams({
+                    text: title,
+                    desp: content,
+                });
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: params,
+                });
+                const data = await res.json();
+                console.log('[Server酱] 响应:', data);
+                // 兼容旧版 (errno=0) 和 Turbo 版 (code=0)
+                const success = data.errno === 0 || data.code === 0;
+                if (success) {
+                    console.log('[通知] 微信推送成功');
+                    return { success: true, method: 'wechat' };
+                }
+                return { success: false, reason: data.errmsg || data.msg || 'unknown' };
+            } catch (err) {
+                console.error('[通知] 微信推送失败:', err);
+                return { success: false, reason: err.message };
+            }
+        }
+
+        // 邮件发送（EmailJS）
+        let emailjsLoaded = false;
+        function loadEmailJS_SDK() {
+            if (emailjsLoaded) return Promise.resolve();
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+                script.onload = () => { emailjsLoaded = true; resolve(); };
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        async function sendEmailNotify(title, content) {
+            const serviceId = localStorage.getItem('bpEmailJSServiceId') || '';
+            const templateId = localStorage.getItem('bpEmailJSTemplateId') || '';
+            const userId = localStorage.getItem('bpEmailJSPublicKey') || '';
+            const toEmail = localStorage.getItem('bpEmail') || 'af_007@126.com';
+
+            if (!serviceId || !templateId || !userId) {
+                console.log('[通知] EmailJS未配置');
+                return { success: false, reason: 'not_configured' };
+            }
+            try {
+                await loadEmailJS_SDK();
+                if (!window.emailjs) throw new Error('EmailJS SDK加载失败');
+                window.emailjs.init(userId);
+                const result = await window.emailjs.send(serviceId, templateId, {
+                    to_email: toEmail,
+                    subject: title,
+                    message: content,
+                });
+                console.log('[通知] 邮件发送成功', result);
+                return { success: true, method: 'email' };
+            } catch (err) {
+                console.error('[通知] 邮件发送失败:', err);
+                return { success: false, reason: err.message };
+            }
+        }
+
+        // 统一通知入口：微信 + 邮件同时发
+        async function sendBPNotification(type, data) {
+            let title = '';
+            let content = '';
+
+            switch (type) {
+                case 'bp_uploaded':
+                    title = '📤 【BP手术刀】新BP文件上传';
+                    var downloadSection = data.downloadUrl
+                        ? '\n📎 文件下载地址：' + data.downloadUrl + '\n（点击即可下载文件）'
+                        : '';
+                    var fileSizeSection = data.fileSize ? '\n📐 文件大小：' + data.fileSize : '';
+                    content = '👤 用户：' + (data.name || '未填写')
+                        + '\n📱 手机：' + (data.phone || '未填写')
+                        + '\n📄 文件：' + (data.fileName || '-')
+                        + (fileSizeSection || '')
+                        + '\n📦 服务：' + (data.serviceName || '-')
+                        + '\n💰 价格：¥' + (data.price || 0)
+                        + (downloadSection || '')
+                        + '\n\n请及时下载并处理！';
+                    break;
+                case 'service_selected':
+                    title = '📋 【BP手术刀】用户选择服务';
+                    content = '👤 用户：' + (data.name || '未填写') + '\n📱 手机：' + (data.phone || '未填写') + '\n📦 选定服务：' + (data.serviceName || '-') + '\n💰 服务价格：¥' + (data.price || 0) + '\n\n用户正在填写订单信息...';
+                    break;
+                case 'order_submitted':
+                    title = '📝 【BP手术刀】新订单提交';
+                    var orderDownloadSection = data.downloadUrl
+                        ? '\n📎 BP文件下载：' + data.downloadUrl
+                        : '';
+                    content = '订单编号：' + (data.orderId || '-')
+                        + '\n👤 用户姓名：' + (data.name || '未填写')
+                        + '\n📱 手机号码：' + (data.phone || '未填写')
+                        + '\n📄 BP文件名：' + (data.fileName || '-')
+                        + (orderDownloadSection || '')
+                        + '\n📦 服务项目：' + (data.serviceName || '-')
+                        + '\n💰 订单金额：¥' + (data.price || 0)
+                        + '\n⏰ 提交时间：' + (data.submitTime || '-')
+                        + '\n\n请尽快联系用户确认订单！';
+                    break;
+                case 'payment_completed':
+                    title = '✅ 【BP手术刀】支付成功';
+                    var payDownloadSection = data.downloadUrl
+                        ? '\n📎 BP文件下载：' + data.downloadUrl
+                        : '';
+                    content = '订单编号：' + (data.orderId || '-')
+                        + '\n👤 用户姓名：' + (data.name || '未填写')
+                        + '\n📱 手机号码：' + (data.phone || '未填写')
+                        + '\n📦 服务项目：' + (data.serviceName || '-')
+                        + '\n💰 支付金额：¥' + (data.price || 0)
+                        + '\n💳 支付方式：' + (data.paymentMethod || '-')
+                        + '\n✅ 支付状态：已支付'
+                        + '\n⏰ 支付时间：' + (data.payTime || '-')
+                        + (payDownloadSection || '')
+                        + '\n\n订单已确认，请开始处理诊断！';
+                    break;
+            }
+
+            console.log('[通知] sendBPNotification 调用开始，类型:', type);
+            console.log('[通知] 标题:', title);
+            console.log('[通知] 内容:', content);
+
+            // 检查 SCKEY 是否配置
+            const sckey = localStorage.getItem('bpServerChanKey');
+            console.log('[通知] SCKEY配置:', sckey ? '已配置' : '未配置');
+
+            // 并行发送微信和邮件
+            const results = await Promise.allSettled([
+                sendWechatNotify(title, content),
+                sendEmailNotify(title, content),
+            ]);
+
+            const wechatResult = results[0];
+            const emailResult = results[1];
+
+            const wOk = wechatResult.status === 'fulfilled' && wechatResult.value && wechatResult.value.success;
+            const eOk = emailResult.status === 'fulfilled' && emailResult.value && emailResult.value.success;
+
+            if (wechatResult.status === 'rejected') {
+                console.error('[通知] 微信请求异常:', wechatResult.reason);
+            }
+            if (emailResult.status === 'rejected') {
+                console.error('[通知] 邮件请求异常:', emailResult.reason);
+            }
+
+            console.log('[通知] 微信: ' + (wOk ? '✅' : '❌') + ' | 邮件: ' + (eOk ? '✅' : '❌'));
+            return { wechatOk: !!wOk, emailOk: !!eOk };
+        }
+
+        // 测试 EmailJS
+        async function testEmailJS() {
+            const serviceId = document.getElementById('adminEmailJSServiceId').value.trim();
+            const templateId = document.getElementById('adminEmailJSTemplateId').value.trim();
+            const userId = document.getElementById('adminEmailJSPublicKey').value.trim();
+            const toEmail = localStorage.getItem('bpEmail') || 'af_007@126.com';
+
+            if (!serviceId || !templateId || !userId) {
+                alert('请先填写完整的 EmailJS 配置！\n\n获取方式：\n1. 访问 emailjs.com 注册（免费200封/月）\n2. 添加邮件服务（126/QQ/Gmail等）\n3. 创建邮件模板\n4. 复制 Service ID / Template ID / Public Key');
+                return;
+            }
+
+            try {
+                await loadEmailJS_SDK();
+                window.emailjs.init(userId);
+                const result = await window.emailjs.send(serviceId, templateId, {
+                    to_email: toEmail,
+                    subject: '【BP手术刀】邮件通知测试',
+                    message: '这是一封测试邮件！\n\n如果您收到说明邮件配置成功。\n配置完成后，每次用户操作都会同时收到微信和邮件通知。',
+                });
+                console.log('[EmailJS] 测试发送成功:', result);
+                alert('✅ 邮件测试成功！请查收邮箱：' + toEmail);
+            } catch (err) {
+                // EmailJS 错误可能有多种格式，统一提取错误信息
+                const errorMsg = err?.message || err?.text || err?.response?.text || JSON.stringify(err);
+                console.error('[EmailJS] 测试发送失败:', err);
+                alert('❌ 邮件测试失败：' + errorMsg);
+            }
+        }
+
+        // ==================== 文件上传到服务器 ====================
+        // 文件上传后的下载链接存储
+        let currentBPDownloadUrl = null;
+        let currentBPFileId = null;
+
+        // 上传文件到后端服务器
+        async function uploadFileToServer(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                // ！！！重要：生产环境需要替换为你的服务器地址！！！
+                // 例如：http://your-server.com 或通过 ngrok 映射的地址
+                const serverUrl = localStorage.getItem('bpServerUrl') || 'http://localhost:3000';
+
+                console.log('[上传] 开始上传文件到服务器:', file.name);
+                const response = await fetch(serverUrl + '/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentBPDownloadUrl = result.downloadUrl;
+                    currentBPFileId = result.fileId;
+                    console.log('[上传] 文件上传成功，下载链接:', result.downloadUrl);
+                    return result;
+                } else {
+                    console.error('[上传] 文件上传失败:', result.error);
+                    return null;
+                }
+            } catch (err) {
+                console.error('[上传] 上传失败，可能是服务器未启动:', err.message);
+                return null;
+            }
+        }
+
+        // ==================== 操作埋点通知 ====================
+        // BP上传通知（由handleFile在文件上传后自动调用）
+        async function notifyBPUpload(file) {
+            const nameField = document.querySelector('input[placeholder="张三"]');
+            const phoneField = document.querySelector('input[placeholder="138-0000-0000"]');
+            const name = nameField?.value?.trim() || '未填写';
+            const phone = phoneField?.value?.trim() || '未填写';
+            const serviceName = selectedServiceName || 'BP诊断';
+            const price = selectedServicePrice || 800;
+
+            console.log('[通知] BP上传事件触发:', { name, phone, fileName: file.name, serviceName, price });
+
+            // 先上传文件到服务器，获取下载链接
+            const uploadResult = await uploadFileToServer(file);
+
+            // 通知数据
+            const notifyData = {
+                name,
+                phone,
+                fileName: file.name,
+                serviceName,
+                price,
+                fileSize: uploadResult ? uploadResult.fileSizeFormatted : null,
+                downloadUrl: currentBPDownloadUrl
+            };
+
+            sendBPNotification('bp_uploaded', notifyData);
+        }
+
+        // 2. 选择服务后通知（在 openPaymentModal 中调用）
+        const _origOpenPaymentModal = openPaymentModal;
+        // 3. 支付完成后通知（在 confirmPayment 中调用）
+
+        // Keyboard shortcut for admin panel (Ctrl+Shift+A)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                e.preventDefault();
+                openAdminPanel();
+            }
+        });
+
+        // Submit
+        function submitDiagnosis() {
+            const selectedService = document.querySelector('input[name="service"]:checked');
+            if (!selectedService) {
+                alert('请选择服务方案');
+                return;
+            }
+            
+            // Get service name and price
+            const serviceValue = selectedService.value;
+            let serviceName = 'BP诊断';
+            let price = 800;
+            
+            switch(serviceValue) {
+                case '800':
+                    serviceName = 'BP诊断';
+                    price = 800;
+                    break;
+                case '3000':
+                    serviceName = 'BP精修';
+                    price = 3000;
+                    break;
+                case '6000':
+                    serviceName = 'BP+财务模型';
+                    price = 6000;
+                    break;
+                case '1500':
+                    serviceName = '急诊辅导';
+                    price = 1500;
+                    break;
+            }
+            
+            // 发送"选择服务"通知（微信+邮件）
+            const name = document.querySelector('input[placeholder*="姓名"]')?.value || '未填写';
+            const phone = document.querySelector('input[placeholder*="手机"]')?.value || '未填写';
+            sendBPNotification('service_selected', {
+                name: name,
+                phone: phone,
+                serviceName: serviceName,
+                price: price,
+            });
+
+            // Open payment modal
+            openPaymentModal(serviceName, price);
+        }
+        
+        // Help Center Functions
+        function showHelpPage(page) {
+            document.getElementById('helpModal').classList.add('active');
+            switchHelpTab(page, document.querySelector(`[onclick*="switchHelpTab('${page}']`));
+        }
+        
+        function closeHelpModal() {
+            document.getElementById('helpModal').classList.remove('active');
+        }
+        
+        function switchHelpTab(tab, btn) {
+            // Update tabs
+            document.querySelectorAll('.help-tab').forEach(t => t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            
+            // Update sections
+            document.querySelectorAll('.help-section').forEach(s => s.style.display = 'none');
+            document.getElementById('help-' + tab).style.display = 'block';
+        }
+        
+        function toggleFaq(element) {
+            const faqItem = element.closest('.faq-item');
+            faqItem.classList.toggle('open');
+        }
+        
+        // Close modals on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeHelpModal();
+            }
+        });
+
+        // ==================== 页面启动时自动加载配置 ====================
+        // 延迟执行，确保所有DOM元素都已就绪
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadSavedConfig);
+        } else {
+            loadSavedConfig();
+        }
+    </script>
+</body>
+</html>
